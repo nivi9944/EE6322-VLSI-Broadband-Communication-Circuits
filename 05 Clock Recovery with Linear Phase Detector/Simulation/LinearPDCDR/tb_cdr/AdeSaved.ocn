@@ -1,0 +1,227 @@
+;====================Set to Maestro mode explorer =============================
+ocnSetXLMode("explorer")
+ocnxlProjectDir( "/data/student0/simulation" )
+ocnxlTargetCellView( "LinearPDCDR" "CDR" "maestro" )
+ocnxlResultsLocation( "" )
+ocnxlSimResultsLocation( "" )
+ocnxlMaxJobFail( 20 )
+
+;====================== Tests setup ============================================
+
+;---------- Test "LinearPDCDR_CDR_1" ------------- 
+ocnxlBeginTest("LinearPDCDR_CDR_1")
+simulator( 'spectre )
+design( "LinearPDCDR" "CDR" "schematic")
+modelFile( 
+    '("/cad/library/TSMC/65/lp/tsmcN65/../models/spectre/toplevel.scs" "tt_lib")
+)
+analysis('tran ?anaName "tran"  ?stop "20u"  ?errpreset "moderate"  
+		?binnum "16"  ?outputstart "8u"  ?maxstep "5p"  ?write "spectre.ic"  
+		?writefinal "spectre.fc"  ?annotate "status"  ?annotatedigits "4"  ?finalTimeOp t  
+		?enableactimesacnames t  ?maxiters "5"  ?threshold "0.0"  ?detail "node"  
+		?sort "name"  ?thermalmethod "Steady State"  ?triseLimit "300"  ?resTriseRpt "No"  
+		?iterNum "2"  ?thermalTimeStep "0"  ?sortMethod "Temperature Rise"  ?triseTemp "0.0"  
+		?saveChannelOnly "No"  ?triseDelta "0.0"  )
+desVar(	  "ibias" 20u	)
+desVar(	  "ibias_cp" 23u	)
+desVar(	  "wn1" 3.6u	)
+desVar(	  "wn_icp" 1.08u	)
+desVar(	  "wn_tail" 4.2u	)
+desVar(	  "wnbias" 800n	)
+desVar(	  "wnxor" 2u	)
+desVar(	  "wp1" 3.3u	)
+desVar(	  "wpxor" 2u	)
+desVar(	  "vic" 959.2m	)
+envOption(
+	'preserveSubcktTermNamesByOrder  nil 
+	'displayToolTip  t 
+	'termDirectionMismatch  "default" 
+	'termMismatch  "default" 
+	'enableDiagnose  nil 
+	'enablePhaseNoiseBW  t 
+	'enableNewMultiHarmCut  nil 
+	'enableNoiseRefactor  t 
+	'setTopLevelAsSubckt  nil 
+	'mapFirstSubnodeForNet  nil 
+	'poloNameMapDBDir  "" 
+	'macroModelList  nil 
+	'emirDSPF  nil 
+	'emirSumList_MacroModel  nil 
+	'emirSumList_SPGS  nil 
+	'emirSumList_Static  nil 
+	'emirSumList_Dynamic  nil 
+	'emirSumList  nil 
+	'rptOptionToggle  "" 
+	'macroModelEnable  nil 
+	'emirLCVDisable  nil 
+	'emirEnable_spgs  nil 
+	'emirEnable_static  nil 
+	'emirEnable_ocean  nil 
+	'emirEnable  nil 
+	'emOnlyICTFile  "" 
+	'emLayerMap  "" 
+	'emTechFile  "" 
+	'lastEmAnaType  "" 
+	'emAnaType  "Dynamic" 
+	'pllWizardinfo  "" 
+	'vcoType  "" 
+	'pllPlugin  "" 
+	'licQueueTimeOut  "900" 
+	'firstRun  t 
+	'enableArclength  nil 
+	'cpfIsVMSEnabled  t 
+	'lsusp  nil 
+	'liclog  nil 
+	'sst2usecolon  nil 
+	'cmd64bit  nil 
+	'restart  "" 
+	'savestate  "" 
+	'autoDisplay  t 
+	'userCmdLineOption  "" 
+	'analysisOrder  list("tran" "pss" "pnoise" "psp" "pxf" "pstb" "pac" "pz" "dcmatch" "stb" "envlp" "ac" "dc" "lf" "noise" "xf" "sp" "qpss" "qpac" "qpnoise" "qpxf" "qpsp" "hb" "hbac" "hbstb" "hbnoise" "hbxf" "sens" "acmatch") 
+	'paramRangeCheckFile  "" 
+	'stopViewList  list("spectre") 
+	'switchViewList  list("spectre" "cmos_sch" "cmos.sch" "schematic" "veriloga") 
+)
+option(	'reltol  "1e-3" 
+	'vabstol  "1e-6" 
+	'iabstol  "1e-12" 
+	'temp  "27" 
+	'tnom  "27" 
+	'noiseOnType  list(nil nil nil nil nil) 
+	'noiseOffType  list(nil nil nil nil nil) 
+	'scalem  "1.0" 
+	'scale  "1.0" 
+	'gmin  "1e-12" 
+	'rforce  "1" 
+	'maxnotes  "5" 
+	'maxwarns  "5" 
+	'digits  "5" 
+	'cols  "80" 
+	'pivrel  "1e-3" 
+	'sensfile  "../psf/sens.output" 
+	'checklimitdest  "psf" 
+	'tranSeverity  "None" 
+	'dcSeverity  "None" 
+	'dcOpSeverity  "None" 
+	'acSeverity  "None" 
+	'spSeverity  "None" 
+	'noiseSeverity  "None" 
+	'pzSeverity  "None" 
+	'enable_dcsweep_op_info  "no" 
+)
+option( ?categ 'turboOpts
+	'uniMode "APS" 
+	'uniModeSpectreX "APS" 
+	'spectreFXPreset "lx" 
+	'SpectreFXMtOption "Multiple" 
+	'SpectreFXNumThreads "8" 
+	'spectreFXBaseModePreset "baselx" 
+	'spectreFXBaseMode "baseax" 
+	'spectreFXAdvancedTab '((nil "<Click_To_Add>" "" "Instance" nil)) 
+	'spectreFXAdvancedGlobalOptTab '((nil "<Click_To_Add>" "")) 
+	'errorLevel "Do not override" 
+	'spectreXPreset "MX" 
+	'spectreXMTPOption "Multi-Threading" 
+	'spectreXMtOption "Auto" 
+	'spectreXMpOption "SSH" 
+	'spectreXSocketHost "1" 
+	'presetOverrideOption "All" 
+	'spectreXAccuracyScale "MX" 
+	'spectreXGPUType "Auto" 
+	'cktpreset "None" 
+	'mtOption "Auto" 
+	'digitalspeed "2" 
+	'dcOPSolver "APS" 
+	'disableVddOverride t 
+	'optvdd 3.3 
+	'psrOption "Default" 
+	'psrXpsmsOption "Default" 
+	'preserveOption "None" 
+	'rfmtOption "Disable" 
+)
+saveOption('save "allpub" )
+saveOption( 'pwr "" )
+saveOption( 'nestlvl "" )
+saveOption( 'currents "" )
+saveOption( 'useprobes "" )
+saveOption( 'subcktprobelvl "" )
+saveOption( ?saveahdlvars "" )
+saveOption( ?infoOptions list(list("modelParameter" "models" "rawfile" "" "" "" t) list("element" "inst" "rawfile" "" "" "" t) list("outputParameter" "output" "rawfile" "" "" "" t) list("designParamVals" "parameters" "rawfile" "" "" "" t) list("primitives" "primitives" "rawfile" "" "" "" t) list("subckts" "subckts" "rawfile" "" "" "" t) list("asserts" "assert" "rawfile" "" "" "" nil) list("extremeinfo" "all" "logfile" "" "yes" "" nil) list("allcap" "allcap" "file" "" "" "" nil) list("simStatistics" "simstat" "rawfile" "" "" "" nil) list("<Click_To_Add>" "none" "rawfile" "" "" "" nil) ) )
+saveOption( ?simOutputFormat "psfxl" )
+saveOption( ?modelParamInfo t )
+saveOption( ?elementInfo t )
+saveOption( ?outputParamInfo t )
+save( 'v "/CLK" "/Vc" "/Vrx" "/I0/Q1" )
+save( 'i "/V2/PLUS" )
+converge( 'ic "/net6" "vic" )
+temp( 27 ) 
+ocnxlOutputSignal( "/CLK" ?save t)
+ocnxlOutputExpr( "frequency(clip(VT(\"/CLK\") 2e-08 5e-08))")
+ocnxlOutputExpr( "VT(\"/Vc\")")
+ocnxlOutputSignal( "/Vc" ?save t)
+ocnxlOutputExpr( "VT(\"/Vrx\")")
+ocnxlOutputSignal( "/Vrx" ?save t)
+ocnxlOutputExpr( "VT(\"/I0/Q1\")")
+ocnxlOutputSignal( "/I0/Q1" ?save t)
+ocnxlOutputExpr( "IT(\"/V2/PLUS\")")
+ocnxlOutputTerminal( "/V2/PLUS" ?save t)
+ocnxlOutputExpr( "freq(VT(\"/CLK\") \"rising\" ?threshold 0.6)")
+ocnxlOutputExpr( "VT(\"/CLK\")" ?plot t)
+ocnxlEndTest() ; "LinearPDCDR_CDR_1"
+
+;====================== Sweeps setup ===========================================
+
+;====================== Model Group setup ==========================================
+
+;====================== Corners setup ==========================================
+
+;====================== Checks and Asserts setup ============================================
+ocnxlPutChecksAsserts(?netlist nil)
+
+;====================== Job setup ==============================================
+ocnxlJobSetup( '(
+	"blockemail" "1"
+	"communicationtimeout" "180"
+	"configuretimeout" "300"
+	"defaultcpuvalue" "1"
+	"defaultmemoryvalue" "1000"
+	"distributionmethod" "Local"
+	"jobruntype" "LSCS"
+	"estimatecpuvalue" ""
+	"estimatememoryvalue" ""
+	"estimationsimulationmode" "0"
+	"lingertimeout" "300"
+	"maxjobs" "1"
+	"name" "Maestro Default"
+	"preemptivestart" "1"
+	"providecpuandmemorydata" "1"
+	"reconfigureimmediately" "1"
+	"runpointsvalue" "5"
+	"runtimeout" "-1"
+	"scaleestimatedbycpu" "100"
+	"scaleestimatedbymemory" "100"
+	"showerrorwhenretrying" "1"
+	"showoutputlogerror" "0"
+	"startmaxjobsimmed" "1"
+	"starttimeout" "300"
+	"userquotaspace" "0"
+	"userquotavalue" ""
+	"usesameprocess" "1"
+	"warndisklow" "0"
+	"warnthresholdvalue" "100"
+) )
+
+;====================== Disabled items =========================================
+
+;====================== Run Mode Options ======================================
+
+;====================== Starting Point Info ======================================
+
+;====================== Run command ============================================
+ocnxlRun( ?mode 'sweepsAndCorners ?nominalCornerEnabled t ?allCornersEnabled t ?allSweepsEnabled t)
+ocnxlOutputSummary(?exprSummary t ?specSummary t ?detailed t ?wave t)
+ocnxlOpenResults()
+
+;====================== End XL Mode command ===================================
+ocnxlEndXLMode("explorer")
